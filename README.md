@@ -12,14 +12,14 @@ A bounded feedback law can stabilize an equilibrium and still fail to be differe
 
 Consider $\dot x=f(x)+g(x)u$ on an open neighbourhood $\Omega$ of the origin, with $f(0)=0$ and a scalar input in $[-r^-(x),r^+(x)]$. The vector fields and the two bound magnitudes are of class $C^1$. Each magnitude is everywhere positive or identically zero, and at least one is positive.
 
-Let $V$ be a control Lyapunov function for these bounds. Write $a=L_fV$ and $b=L_gV$, so that $\dot V=a+bu$. The [basic feedback](src/clf_family.py) depends on a gain $k>0$ and a damping exponent $m\geq 1$. It satisfies the input constraints and makes $\dot V$ strictly negative at every nonzero state.
+Let $V$ be a control Lyapunov function for these bounds. Write $a=L_fV$ and $b=L_gV$, so that $\dot V=a+bu$. The [basic feedback](src/clf_family.py) depends on a gain $k\gt 0$ and a damping exponent $m\geq 1$. It satisfies the input constraints and makes $\dot V$ strictly negative at every nonzero state.
 
-**Continuous differentiability.** Suppose $a,b\in C^1(\Omega)$ and $m>1$. The basic feedback belongs to $C^1(\Omega)$ if and only if the same holds for the function
+**Continuous differentiability.** Suppose $a,b\in C^1(\Omega)$ and $m\gt 1$. The basic feedback belongs to $C^1(\Omega)$ if and only if the same holds for the function
 
 $$
 w(x)=
 \begin{cases}
-\max\{a(x),0\}/b(x), & b(x)\ne 0,\\
+\max\lbrace a(x),0\rbrace/b(x), & b(x)\ne 0,\\
 0, & b(x)=0.
 \end{cases}
 $$
