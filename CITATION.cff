@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite this software when using the examples, data or code."
 title: "Differentiable bounded feedback from control Lyapunov functions under asymmetric and one-sided input constraints"
 type: software
+license: MIT
 authors:
   - family-names: "Leyva"
     given-names: "Horacio"

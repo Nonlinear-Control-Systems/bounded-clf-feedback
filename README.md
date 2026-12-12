@@ -63,3 +63,7 @@ The [reproduction guide](REPRODUCING.md) describes the solver, initial condition
 The scalar construction for $m=1$ corresponds to the formula of [Leyva, Suárez and Solís-Daun (2003), Eqs. (7)–(9)](https://amca.mx/memorias/amca2003/Articulos/M49Leyva27.pdf). For a separate example with control values in a triangle, see [Stabilization of affine systems with polytopic control value sets](https://github.com/Nonlinear-Control-Systems/Stabilization-of-affine-systems-with-polytopic-control-value-sets).
 
 The full title of this work is *Differentiable bounded feedback from control Lyapunov functions under asymmetric and one-sided input constraints*. The [citation metadata](CITATION.cff) identify the authors and software.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).
