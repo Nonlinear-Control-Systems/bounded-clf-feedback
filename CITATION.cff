@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the examples, data or code."
+title: "Differentiable bounded feedback from control Lyapunov functions under asymmetric and one-sided input constraints"
+type: software
+authors:
+  - family-names: "Leyva"
+    given-names: "Horacio"
+    affiliation: "Universidad de Sonora"
+  - family-names: "Espinoza"
+    given-names: "Jesús F."
+    affiliation: "Universidad de Sonora"
+repository-code: "https://github.com/Nonlinear-Control-Systems/bounded-clf-feedback"
+url: "https://nonlinear-control-systems.github.io/bounded-clf-feedback/"
+keywords:
+  - "control Lyapunov functions"
+  - "bounded feedback"
+  - "nonlinear stabilization"
+  - "differentiability"
+  - "input constraints"

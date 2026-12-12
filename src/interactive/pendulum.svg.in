@@ -1,0 +1,12 @@
+<defs>
+<linearGradient id="pole" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#263c51"/><stop offset=".28" stop-color="#f7ffff"/><stop offset=".56" stop-color="#7694a9"/><stop offset="1" stop-color="#1b364b"/></linearGradient>
+<linearGradient id="metal" x2=".7" y2="1"><stop stop-color="#f9fcff"/><stop offset=".49" stop-color="#638397"/><stop offset=".8" stop-color="#132e3e"/><stop offset="1" stop-color="#809cad"/></linearGradient>
+<radialGradient id="bob" cx=".31" cy=".23" r=".78"><stop stop-color="#fff"/><stop offset=".29" stop-color="var(--accent)"/><stop offset="1" stop-color="#062138"/></radialGradient>
+</defs>
+<g transform="translate(215 286)">
+<g id="dial"></g>
+<path d="M-91 29H91L98 38H-98Z" fill="url(#metal)"/><rect x="-104" y="36" width="208" height="5" rx="2" fill="#051726"/>
+<path id="span" fill="none" stroke="var(--accent)" stroke-width="4"/>
+<g id="arm"><path d="M0 -252v-12" stroke="var(--accent)" stroke-width="2"/><rect x="-5" width="10" y="-206" height="206" fill="url(#pole)" rx="4"/><circle cy="-206" r="19" fill="url(#metal)" stroke="#061528" stroke-width="2"/><circle cy="-206" r="16.6" fill="url(#bob)" stroke="var(--accent)"/></g>
+<circle r="32" fill="url(#metal)" stroke="#041c2c"/><circle r="27" fill="#0c2638"/><circle r="22" fill="url(#metal)"/><circle r="17" fill="#122d42"/><circle r="12" fill="url(#metal)"/><circle r="5" fill="#143143"/>
+</g>

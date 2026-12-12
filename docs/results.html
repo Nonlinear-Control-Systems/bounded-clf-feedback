@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differentiability and stabilization · Leyva and Espinoza</title>
+<meta name="description" content="An exact criterion for continuous differentiability, a test at the equilibrium and numerical comparisons of bounded feedback laws.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaeff1;color:#102c43;font:16px/1.58 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:27px 24px 40px}
+header,header nav,footer,.sectionbar{display:flex;justify-content:space-between;align-items:center;gap:12px 22px;flex-wrap:wrap}
+header,footer,.tag{font-weight:700;text-transform:uppercase;letter-spacing:.11em;font-size:12px;color:#155e7f}
+header{border-bottom:1px solid #b8ccd4;padding-bottom:12px}
+a{color:#075f85;text-decoration-thickness:1px;text-underline-offset:3px}
+nav a,footer a{text-decoration:none}
+a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #3894cc;outline-offset:3px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.13;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(36px,4vw,53px);margin:29px 0 9px}
+h2{font-size:clamp(26px,3vw,33px);margin:7px 0 17px}
+h3{font-size:23px;margin:24px 0 10px}
+.byline{color:#34546a;margin:0 0 24px}
+p{margin:.7em 0;max-width:82ch}
+section{padding:30px 38px;margin:0 0 19px;border-radius:16px;background:white;box-shadow:0 5px 20px #17394a08}
+#criterion{background:linear-gradient(124deg,#0b2136,#163e57);color:#ecf7ff}
+#criterion .tag,#criterion a{color:#87e1ff}
+.eq{font:1.26em/1.6 Georgia,"Times New Roman",serif;padding:11px 19px;margin:17px 0;background:#edf5f8;border-left:3px solid #0782b7}
+#criterion .eq{background:#ffffff0e;border-color:#54d7ff}
+.eq sup,.eq sub{font-size:.7em;line-height:.85}
+i{font-family:Georgia,"Times New Roman",serif;font-size:1.1em}
+aside{padding:13px 20px;border-left:3px solid #c67536;background:#fff6ed;margin:19px 0 5px}
+aside p{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 46px}
+.cols h3{margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:12px 0}
+th,td{padding:10px 14px;border-bottom:1px solid #dae6ec;text-align:left}
+tbody tr:not(.group) td:nth-last-child(-n+2),thead th:nth-child(n+3){text-align:right}
+thead{background:#173c55;color:white}
+tr.emph{background:#eaf7ff;color:#094565;font-weight:600}
+table sup{line-height:.75}
+.caption{font-size:14px;color:#436276}
+.sectionbar a{font-size:14px;font-weight:650}
+footer{padding-top:5px}
+@media(max-width:720px){
+ main{padding:18px 11px 28px}section{padding:19px 15px}.cols{grid-template-columns:1fr}
+ header,header nav,footer{font-size:11px;gap:8px 13px}
+ .eq{padding:10px 12px;font-size:1.08em}body{font-size:15px}
+ table{font-size:13px}td,th{padding:9px 5px}
+ tbody tr:not(.group) td:nth-last-child(2){width:37%}aside{padding:12px 14px}
+}
+@media(max-width:465px){
+ thead th:first-child,tbody th{display:none}
+ table{font-size:12px}td,th{padding:8px 4px}
+ tbody tr:not(.group) td:nth-last-child(2){width:43%}
+ .group td{display:table-cell!important;background:#dce9ef;font-weight:700;text-align:left}
+}
+.group td{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><span>Bounded feedback</span><nav aria-label="Resources"><a href="index.html">Examples</a><a href="#comparisons">Comparisons</a><a href="index.html#videos">Videos</a><a href="data/table1.csv" download>Data (CSV)</a></nav></header>
+<h1>Differentiability and stabilization</h1>
+<p class="byline">Horacio Leyva &nbsp; · &nbsp; Jesús F. Espinoza</p>
+<section id="criterion">
+<div class="tag">Theorems 3.2 and 5.2</div>
+<h2>A criterion for continuous differentiability</h2>
+<p>Consider a system with a scalar input on an open neighbourhood Ω of the origin in ℝ<sup>n</sup>.</p>
+<div class="eq">ẋ = f(x) + g(x)u, &nbsp;&nbsp; −r<sup>−</sup>(x) ≤ u ≤ r<sup>+</sup>(x).</div>
+<p>The vector fields and bounds are of class C¹, and f(0) = 0. Each bound magnitude is either everywhere positive or identically zero. At least one is positive.</p>
+<p>Let V be a C¹ control Lyapunov function for these bounds. Thus V(0) = 0, V is positive away from the origin, and at every nonzero state some admissible input makes V̇ strictly negative. Write a = ∇V · f and b = ∇V · g, so that V̇ = a + bu.</p>
+<p>For gain k &gt; 0 and exponent m ≥ 1, the basic law defined below respects the input bounds and gives strict decrease away from the origin. To test its regularity, define</p>
+<div class="eq">w(x) = max{a(x), 0} / b(x) &nbsp; if b(x) ≠ 0, &nbsp; and &nbsp; w(x) = 0 &nbsp; otherwise.</div>
+<p><strong>If a and b are of class C¹ and m &gt; 1, the basic law is of class C¹ on Ω if and only if w is of class C¹ on Ω.</strong> The criterion is the same for every positive gain.</p>
+</section>
+<section>
+<div class="tag">Construction</div>
+<h2>Basic and recentred feedback</h2>
+<p>At each state take r = r<sup>−</sup> if b ≥ 0 and r = r<sup>+</sup> if b &lt; 0. The available decrease is μ = |b|r. Set the basic input to zero wherever μ = 0. This includes states with b ≠ 0 when the active bound vanishes.</p>
+<p>For μ &gt; 0, let λ = 1 − max{a, 0}/μ. The control Lyapunov inequality implies 0 &lt; λ ≤ 1. Equation (3.2) gives the basic law on this set.</p>
+<div class="eq">u<sub>k</sub> = −r sgn(b) [1 − λ exp((log λ)/λ − k |b|<sup>m</sup>r)].</div>
+<p>For two positive bounds choose an interior C¹ nominal feedback u₀ with u₀(0) = 0. Write u = u₀ + v. Apply the basic law to v with drift derivative a + bu₀, input derivative b and bound magnitudes r<sup>−</sup> + u₀ and r<sup>+</sup> − u₀. The resulting recentred feedback preserves admissibility and strict decrease.</p>
+</section>
+<section>
+<span id="equilibrium"></span>
+<div class="tag">Theorems 5.6 and 6.5</div>
+<h2>Differentiability at the equilibrium</h2>
+<p>Suppose n ≥ 2, m &gt; 1, V is of class C², P = D²V(0) is positive definite and g(0) ≠ 0. Let A = Df(0). Assume that Q(d) = dᵀPAd is strictly negative for every nonzero d with g(0)ᵀPd = 0.</p>
+<div class="cols">
+<div><h3>Basic law</h3>
+<p>The feedback is differentiable at the origin precisely when AᵀP + PA is negative semidefinite. In that case its derivative is zero.</p></div>
+<div><h3>Recentred law</h3>
+<p>With the two-sided bounds and nominal law above, replace A by J₀ = A + g(0)∇u₀(0)ᵀ. If J₀ᵀP + PJ₀ is negative semidefinite, the recentred law has the same derivative as the nominal law at the origin. If the inequality is strict, the recentred law is continuously differentiable near the origin and the equilibrium is locally exponentially stable.</p></div>
+</div>
+<aside><p><a href="corners.html">Remark 5.7(iv)</a> illustrates the distinction between differentiability at a point and differentiability on a neighbourhood. On the open unit disc take ẋ = x³ + u, ẏ = −y, |u| ≤ 1 and V = (x² + y²)/2. For m &gt; 1 the basic law has zero derivative at the origin. At (t, t²) with 0 &lt; |t| &lt; 1/2, the drift derivative x⁴ − y² changes sign transversely and the feedback has a corner.</p></aside>
+</section>
+<section id="comparisons">
+<div class="sectionbar"><div class="tag">Table 1 · 24 controlled runs</div><a href="data/table1.csv" download>Download the numerical data ↓</a></div>
+<h2>Comparison with the nominal law</h2>
+<p>The basic and recentred laws use k = 1 and m = 2. Let y denote displacement from the target equilibrium. The table gives the range of the state norm at time T and of the empirical decay rate over the indicated interval.</p>
+<div class="eq">γ̂ = log(V(y(t₁)) / V(y(t₂))) / [2(t₂ − t₁)].</div>
+<table aria-label="Ranges over the initial states for each system">
+<thead><tr><th>System</th><th>Feedback</th><th>State norm at T</th><th>Rate γ̂</th></tr></thead>
+<tbody>
+<tr class="group"><td colspan="3">Pendulum · T = 20</td></tr>
+<tr><th rowspan="3" scope="rowgroup">Pendulum<br>T = 20</th><td>Basic</td><td>[1.14, 2.96] × 10<sup>−3</sup></td><td>0.230–0.233</td></tr>
+<tr class="emph"><td>Recentred</td><td>[0.89, 11.25] × 10<sup>−8</sup></td><td>0.842–0.897</td></tr>
+<tr><td>Nominal</td><td>[0.99, 16.23] × 10<sup>−8</sup></td><td>0.832–0.894</td></tr>
+</tbody>
+<tbody>
+<tr class="group"><td colspan="3">HPA · T = 15</td></tr>
+<tr><th rowspan="3" scope="rowgroup">HPA<br>T = 15</th><td>Basic</td><td>[7.06, 7.91] × 10<sup>−2</sup></td><td>0.039–0.044</td></tr>
+<tr class="emph"><td>Recentred</td><td>[2.84, 7.27] × 10<sup>−7</sup></td><td>0.782</td></tr>
+<tr><td>Nominal</td><td>[2.84, 7.27] × 10<sup>−7</sup></td><td>0.782</td></tr>
+</tbody>
+</table>
+<p class="caption">Pendulum, five initial states and rate interval [6, 10]. HPA, three initial states and rate interval [10, 15]. A single rate means that both endpoints round to the same value.</p>
+<div class="cols">
+<div>
+<h3><a href="pendulum.html">Inverted pendulum</a></h3>
+<p>The input lies in [−0.5, 1]. For y(0) = (0.10, 0.28), V starts at 0.0772. The nominal trajectory exits {V ≤ 0.08}, reaches a sampled maximum of 0.08395 at t = 0.725 and returns. The recentred trajectory stays in the set.</p>
+<p>The initial values of V̇ are approximately +0.0100694 under the nominal law and −0.0090556 under the recentred law.</p>
+<a href="figures/fig_pendulum.pdf">Figure 2 · Pendulum (PDF)</a>
+</div>
+<div>
+<h3><a href="hpa.html">HPA axis</a></h3>
+<p>The input lies in [−2, 2] and enters the third equation. Under nominal and recentred feedback the rates round to 0.782 for all three starts. Without control each trajectory leaves {V ≤ 0.015} and lies within 0.01 of an outer equilibrium at t = 30.</p>
+<p>The example uses the model of <a href="https://doi.org/10.1016/j.mbs.2013.08.010">Andersen, Vinther and Ottesen</a> with the unforced equations and parameters of <a href="https://doi.org/10.1109/TAC.2017.2736961">Doban and Lazar, Eq. (36)</a>.</p>
+<a href="figures/fig_hpa.pdf">Figure 3 · HPA (PDF)</a>
+</div>
+</div>
+</section>
+<section>
+<div class="tag">One-sided input · 0 ≤ u ≤ 1</div>
+<h2>Stabilization with nonnegative input</h2>
+<div class="cols">
+<div><h3><a href="scalar.html">A scalar system</a></h3>
+<p>For ẋ = x²/(1 + x²) − u the feedback vanishes for x ≤ 0. When m &gt; 1, the feedback is continuously differentiable and stabilizes the origin globally and asymptotically. At m = k = 1, the left and right derivatives at zero are 0 and 1.</p>
+<a href="figures/fig_scalar.pdf">Figure 1 · Scalar feedback (PDF)</a></div>
+<div><h3><a href="circle.html">Attraction to a circle</a></h3>
+<p>For the unit circle the radial error tends to zero from every nonzero initial state. The input vanishes inside the circle. Outside the circle it reverses the outward drift. The angular speed remains one, so convergence to the circle does not imply convergence to a single point.</p></div>
+</div>
+</section>
+<footer><a href="index.html">← Interactive examples</a><a href="index.html#videos">Videos</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · Leyva and Espinoza</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaeff1;color:#102c43;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;padding:28px 24px;margin:auto}
+header,nav,.row,.controls,.brand{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{color:#285b6d;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;border-bottom:1px solid #b8ccd4;padding-bottom:12px}
+.brand b{color:#036b9c}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0;line-height:1.2}
+h1{font-size:clamp(30px,3.5vw,45px);letter-spacing:-.025em}
+h2{font-size:23px}
+h3{font-size:19px}
+header{padding:20px 0 23px}
+label{display:flex;gap:10px;align-items:center;font-size:14px}
+select,button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #b8cbd4;border-radius:8px;padding:8px 11px}
+button:hover,select:hover{border-color:#007fb9}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5890e4;outline-offset:3px}
+.deck{overflow:hidden;border-radius:15px;background:#fff;box-shadow:0 14px 45px #10384b10}
+.grid{display:grid;grid-template-columns:42% 58%}
+.dark{--accent:#5ad6ff;background:radial-gradient(ellipse at 50% 52%,#214964,#081d30 85%);color:#f0f8fc;display:flex;flex-direction:column;padding:25px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#b1cbdc}
+#law{color:var(--accent);font-size:27px;margin:5px 0 6px}
+#unit{font-size:14px;color:#c2dce9}
+#instrument{display:block;width:100%;max-height:380px;flex:1 0 auto;margin:auto}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #7297b358;padding-top:17px;gap:6px}
+.values div{font-size:13px;color:#bfd6e4}
+.values b{display:block;font:500 clamp(15px,1.6vw,22px)/1.5 ui-monospace,monospace;color:#fff}
+.values div:last-child b{color:var(--accent)}
+.right{padding:24px 28px 19px}
+nav{gap:6px;padding-bottom:19px}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;padding:9px 4px;color:var(--ink);border:1.5px solid transparent}
+nav button[aria-pressed=true]{border-color:currentColor;background:var(--fill)}
+nav button:hover{background:var(--fill)}
+nav svg{width:25px;height:10px;stroke:currentColor;stroke-width:3}
+.row{gap:5px}
+.row select,.row span{font-size:13px;color:#436276}
+.row select{padding:5px 7px}
+.chart{display:block;width:100%;margin:6px 0 12px;touch-action:pan-y;cursor:crosshair}
+.note{font-size:14px;padding:11px 14px;background:#edf5f8;border-radius:7px;min-height:61px;display:flex;align-items:center;gap:13px;justify-content:space-between}
+.note button{font-size:13px;white-space:nowrap;color:#974210;border-color:#c3977f}
+.controls{background:#f8fbfc;padding:19px 24px;border-top:1px solid #d3e0e5;flex-wrap:nowrap}
+#play{background:#0a4360;border-color:#0a4360;color:white;min-width:116px;font-weight:600}
+#time{font:15px ui-monospace,monospace;white-space:nowrap}
+input{accent-color:#007cac;min-width:60px;flex:1;cursor:pointer}
+footer{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:19px 0;color:#436276;font-size:14px}
+details{width:100%}summary{cursor:pointer;color:#075b79;font-weight:600}
+p{margin:.5em 0}
+@media(max-width:900px){.right,.dark{padding:19px 15px}.controls{flex-wrap:wrap;gap:10px}#seek{order:9;flex:0 0 100%}.note{flex-wrap:wrap}nav button{font-size:13px}nav svg{width:18px}main{padding:16px 10px}.values div{font-size:11px}}
+@media(max-width:740px){main{max-width:590px}.grid{display:contents}.deck{display:flex;flex-direction:column}.dark{order:-2}#instrument{height:265px;flex:auto}.brand{font-size:10px;gap:5px}.controls{order:-1;padding:13px 10px}.dark{border-radius:15px 15px 0 0}.controls button,.controls select{font-size:14px;padding:7px}#play{min-width:90px}#time{font-size:13px}#law{font-size:24px}h2{font-size:18px}.row select{font-size:12px}nav button{font-size:12px}nav{gap:2px}.chart{margin-bottom:16px}.chart g[font-size]{font-size:19px}.right{padding:15px 9px}.values b{font-size:18px}}
+[hidden]{display:none!important}
+#status,.identity{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#status{font:14px ui-monospace,monospace;margin:4px 0 14px}
+#level{color:#84f4d1}
+#view{background:#112e43;border-color:#527489;color:#d5ecfb;font-size:13px;padding:5px 7px}
+.identity{margin-bottom:3px}
+.dark,.right{min-width:0}
+nav button{white-space:nowrap}
+nav.four{gap:2px}
+nav.four button{font-size:13px}
+#unit{min-height:21px}
+.chart{overflow:visible;user-select:none}
+.chart text,#instrument text{user-select:none}
+a{color:#075b79} .brand a{text-decoration:none;letter-spacing:.05em;font-weight:600;border-left:1px solid #abc5d1;padding-left:14px;margin-left:14px}
+a:hover{text-decoration:underline}
+#note{line-height:1.43}
+#note b{font-weight:600}
+.values div{min-width:0}.values b{white-space:nowrap} .values{grid-template-columns:1fr 1fr 1.1fr}
+details[open]{background:#f9fcfd;border-radius:10px;padding:16px 20px;color:#21445c}
+details p{max-width:95ch}
+#instrument[role="img"]{touch-action:pan-y}
+#probeBox{display:flex;align-items:center;gap:14px;color:#345771;font-size:13px;margin-top:-8px;margin-bottom:12px}
+#probe{min-width:40px}
+#probeLabel{font-family:ui-monospace,monospace;min-width:78px}
+#formula{font-size:13px;color:#416078}
+body.corners .right{padding-bottom:16px}
+body.corners nav{padding-bottom:11px}
+#values b{letter-spacing:-.035em}
+#seek{height:18px}
+@media (min-width:741px) and (max-width:975px){
+ nav.four{display:grid;grid-template-columns:1fr 1fr}
+ .values b{font-size:15px}
+ #status{font-size:12px}
+}
+@media(max-width:740px){
+ #status{font-size:13px}.right{padding:16px 13px}#instrument{height:auto;max-height:305px}
+ .brand .authors{display:none}.brand a{padding-left:0;margin-left:0;border:none}.brand{font-size:11px}
+ nav.four{display:grid;grid-template-columns:1fr 1fr}nav.four button{padding:7px 0}
+ .controls{gap:6px 8px}.controls select{min-width:0}.values b{font-size:clamp(14px,4.4vw,20px)}
+ .chart g[font-size]{font-size:18px}
+ #play{min-width:68px}.row{gap:5px}.note{font-size:13px}#title{font-size:30px}
+ #law{font-size:23px}#unit{font-size:13px}#eyebrow{font-size:11px}
+ #view{max-width:44%}.identity{gap:6px}label{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:370px){
+ .controls{gap:5px}.controls button,.controls select{font-size:13px;padding:7px 6px}#play{min-width:53px}
+ #time{font-size:12px}.brand{font-size:10px}.values b{font-size:14px}.values div{font-size:10px}
+ #status{font-size:12px}nav button{font-size:11px}nav svg{width:13px}nav button{gap:4px}
+}
+@@STYLE@@
+.brand .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand .links a{margin:0;padding:0;border:0}
+.brand .links [data-film]{color:#075b79;display:flex;align-items:center;gap:7px}
+.brand .links [data-film]::before{content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.references{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #b8ccd4;margin-top:8px;padding:16px 0}
+.references a{font-weight:600;text-underline-offset:3px}
+.references .credit{margin-right:auto}
+@media(max-width:610px){.references .credit{width:100%}.brand{row-gap:10px}}
+</style></head>
+<body class="@@SCENE@@">
+<main>
+<div class="brand"><b>@@SECTION@@ &nbsp; / &nbsp; @@TOPIC@@</b><span class="links"><a href="index.html">All examples</a><a href="results.html">Results</a><a href="media/@@SCENE@@.mp4" data-film="@@SCENE@@" data-title="@@TITLE@@" data-duration="@@DURATION@@">Video · @@DURATION@@ s</a></span></div>
+<header><h1 id="title">@@TITLE@@</h1><label><span id="startLabel"></span><select id="start"></select></label></header>
+<div class="deck">
+<div class="grid">
+<section class="dark" id="panel">
+<div class="identity"><div class="eyebrow" id="eyebrow"></div><select id="view" aria-label="Diagram view" hidden></select></div>
+<h2 id="law"></h2><div id="unit"></div>
+<svg id="instrument" viewBox="0 0 430 343" role="img">
+@@DIAL@@
+</svg>
+<div id="status"><span id="currentV"></span><span id="level"></span></div>
+<div class="values" id="values"><div><span id="label0"></span><b id="angle"></b></div><div><span id="label1"></span><b id="omega"></b></div><div><span id="label2"></span><b id="control"></b></div></div>
+</section>
+<section class="right">
+<nav id="tabs"></nav>
+<div class="row"><h2 id="title1"></h2><select id="scale" aria-label="Upper chart view" hidden></select><span id="caption1" hidden></span></div>
+<div id="formula" hidden></div>
+<svg class="chart" id="lyap" viewBox="0 0 610 158" role="img"></svg>
+<label id="probeBox" hidden><span>Slice position</span><input type="range" min="-80" max="80" value="-30" step="1" id="probe"><span id="probeLabel"></span></label>
+<div class="row"><h2 id="title2"></h2><select id="range" aria-label="Lower chart view" hidden></select><span id="caption2" hidden></span></div>
+<svg class="chart" id="input" viewBox="0 0 610 158" role="img"></svg>
+<div class="note"><span id="note"></span><button id="peak" hidden></button></div>
+</section>
+</div>
+<div class="controls">
+<button id="play">Play</button><button id="reset" aria-label="Return to the start">Reset</button>
+<output id="time"></output><input type="range" min="0" value="0" id="seek" aria-label="Model time">
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div></div>
+<footer>
+<span id="help"></span><span id="source"></span>
+<details><summary id="summary">Model and numerical data</summary><div id="details"></div></details>
+<div class="references"><span class="credit">H. Leyva &nbsp; · &nbsp; J. F. Espinoza</span><a href="data/table1.csv" download>Pendulum and HPA data (CSV)</a><a href="@@REPO@@">Code on GitHub</a></div>
+</footer></main>
+@@PLAYER@@
+<script>
+"use strict";
+const meta=@@META@@;
+const encoded="@@DATA@@";
+@@ENGINE@@
+@@CODE@@
+initialize(scene);
+</script>
+</body>
+</html>

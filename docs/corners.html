@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A corner near the origin · Leyva and Espinoza</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaeff1;color:#102c43;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;padding:28px 24px;margin:auto}
+header,nav,.row,.controls,.brand{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{color:#285b6d;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;border-bottom:1px solid #b8ccd4;padding-bottom:12px}
+.brand b{color:#036b9c}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0;line-height:1.2}
+h1{font-size:clamp(30px,3.5vw,45px);letter-spacing:-.025em}
+h2{font-size:23px}
+h3{font-size:19px}
+header{padding:20px 0 23px}
+label{display:flex;gap:10px;align-items:center;font-size:14px}
+select,button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid #b8cbd4;border-radius:8px;padding:8px 11px}
+button:hover,select:hover{border-color:#007fb9}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5890e4;outline-offset:3px}
+.deck{overflow:hidden;border-radius:15px;background:#fff;box-shadow:0 14px 45px #10384b10}
+.grid{display:grid;grid-template-columns:42% 58%}
+.dark{--accent:#5ad6ff;background:radial-gradient(ellipse at 50% 52%,#214964,#081d30 85%);color:#f0f8fc;display:flex;flex-direction:column;padding:25px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#b1cbdc}
+#law{color:var(--accent);font-size:27px;margin:5px 0 6px}
+#unit{font-size:14px;color:#c2dce9}
+#instrument{display:block;width:100%;max-height:380px;flex:1 0 auto;margin:auto}
+.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #7297b358;padding-top:17px;gap:6px}
+.values div{font-size:13px;color:#bfd6e4}
+.values b{display:block;font:500 clamp(15px,1.6vw,22px)/1.5 ui-monospace,monospace;color:#fff}
+.values div:last-child b{color:var(--accent)}
+.right{padding:24px 28px 19px}
+nav{gap:6px;padding-bottom:19px}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;padding:9px 4px;color:var(--ink);border:1.5px solid transparent}
+nav button[aria-pressed=true]{border-color:currentColor;background:var(--fill)}
+nav button:hover{background:var(--fill)}
+nav svg{width:25px;height:10px;stroke:currentColor;stroke-width:3}
+.row{gap:5px}
+.row select,.row span{font-size:13px;color:#436276}
+.row select{padding:5px 7px}
+.chart{display:block;width:100%;margin:6px 0 12px;touch-action:pan-y;cursor:crosshair}
+.note{font-size:14px;padding:11px 14px;background:#edf5f8;border-radius:7px;min-height:61px;display:flex;align-items:center;gap:13px;justify-content:space-between}
+.note button{font-size:13px;white-space:nowrap;color:#974210;border-color:#c3977f}
+.controls{background:#f8fbfc;padding:19px 24px;border-top:1px solid #d3e0e5;flex-wrap:nowrap}
+#play{background:#0a4360;border-color:#0a4360;color:white;min-width:116px;font-weight:600}
+#time{font:15px ui-monospace,monospace;white-space:nowrap}
+input{accent-color:#007cac;min-width:60px;flex:1;cursor:pointer}
+footer{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:19px 0;color:#436276;font-size:14px}
+details{width:100%}summary{cursor:pointer;color:#075b79;font-weight:600}
+p{margin:.5em 0}
+@media(max-width:900px){.right,.dark{padding:19px 15px}.controls{flex-wrap:wrap;gap:10px}#seek{order:9;flex:0 0 100%}.note{flex-wrap:wrap}nav button{font-size:13px}nav svg{width:18px}main{padding:16px 10px}.values div{font-size:11px}}
+@media(max-width:740px){main{max-width:590px}.grid{display:contents}.deck{display:flex;flex-direction:column}.dark{order:-2}#instrument{height:265px;flex:auto}.brand{font-size:10px;gap:5px}.controls{order:-1;padding:13px 10px}.dark{border-radius:15px 15px 0 0}.controls button,.controls select{font-size:14px;padding:7px}#play{min-width:90px}#time{font-size:13px}#law{font-size:24px}h2{font-size:18px}.row select{font-size:12px}nav button{font-size:12px}nav{gap:2px}.chart{margin-bottom:16px}.chart g[font-size]{font-size:19px}.right{padding:15px 9px}.values b{font-size:18px}}
+[hidden]{display:none!important}
+#status,.identity{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#status{font:14px ui-monospace,monospace;margin:4px 0 14px}
+#level{color:#84f4d1}
+#view{background:#112e43;border-color:#527489;color:#d5ecfb;font-size:13px;padding:5px 7px}
+.identity{margin-bottom:3px}
+.dark,.right{min-width:0}
+nav button{white-space:nowrap}
+nav.four{gap:2px}
+nav.four button{font-size:13px}
+#unit{min-height:21px}
+.chart{overflow:visible;user-select:none}
+.chart text,#instrument text{user-select:none}
+a{color:#075b79} .brand a{text-decoration:none;letter-spacing:.05em;font-weight:600;border-left:1px solid #abc5d1;padding-left:14px;margin-left:14px}
+a:hover{text-decoration:underline}
+#note{line-height:1.43}
+#note b{font-weight:600}
+.values div{min-width:0}.values b{white-space:nowrap} .values{grid-template-columns:1fr 1fr 1.1fr}
+details[open]{background:#f9fcfd;border-radius:10px;padding:16px 20px;color:#21445c}
+details p{max-width:95ch}
+#instrument[role="img"]{touch-action:pan-y}
+#probeBox{display:flex;align-items:center;gap:14px;color:#345771;font-size:13px;margin-top:-8px;margin-bottom:12px}
+#probe{min-width:40px}
+#probeLabel{font-family:ui-monospace,monospace;min-width:78px}
+#formula{font-size:13px;color:#416078}
+body.corners .right{padding-bottom:16px}
+body.corners nav{padding-bottom:11px}
+#values b{letter-spacing:-.035em}
+#seek{height:18px}
+@media (min-width:741px) and (max-width:975px){
+ nav.four{display:grid;grid-template-columns:1fr 1fr}
+ .values b{font-size:15px}
+ #status{font-size:12px}
+}
+@media(max-width:740px){
+ #status{font-size:13px}.right{padding:16px 13px}#instrument{height:auto;max-height:305px}
+ .brand .authors{display:none}.brand a{padding-left:0;margin-left:0;border:none}.brand{font-size:11px}
+ nav.four{display:grid;grid-template-columns:1fr 1fr}nav.four button{padding:7px 0}
+ .controls{gap:6px 8px}.controls select{min-width:0}.values b{font-size:clamp(14px,4.4vw,20px)}
+ .chart g[font-size]{font-size:18px}
+ #play{min-width:68px}.row{gap:5px}.note{font-size:13px}#title{font-size:30px}
+ #law{font-size:23px}#unit{font-size:13px}#eyebrow{font-size:11px}
+ #view{max-width:44%}.identity{gap:6px}label{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:370px){
+ .controls{gap:5px}.controls button,.controls select{font-size:13px;padding:7px 6px}#play{min-width:53px}
+ #time{font-size:12px}.brand{font-size:10px}.values b{font-size:14px}.values div{font-size:10px}
+ #status{font-size:12px}nav button{font-size:11px}nav svg{width:13px}nav button{gap:4px}
+}
+#player{box-sizing:border-box;width:min(1060px,95vw,calc((100dvh - 150px)*16/9 + 32px));max-width:95vw;max-height:94dvh;padding:16px;border:none;border-radius:14px;background:#081d30;color:#e6f1f8;margin:auto;box-shadow:0 18px 90px #081d3044}
+#player::backdrop{background:#031422cc}
+#player video{display:block;aspect-ratio:16/9;width:100%;background:#081d30;border-radius:5px}
+#player .filmHeading,#player .filmInfo{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#player .filmHeading{margin-bottom:14px}
+#player .filmInfo{margin-top:13px;font-size:14px;color:#cbe0ed}
+#player h2{font-size:23px;margin:0}
+#player button{font:inherit;font-size:14px;border:1px solid #627c91;background:#112e43;color:#fff;cursor:pointer;border-radius:7px;padding:5px 11px}
+#player a{color:#8adfff;text-underline-offset:3px}
+#player button:hover{background:#24516c}
+#player :focus-visible{outline:2px solid #61d7ff;outline-offset:3px}
+@media(max-width:630px){#player{padding:10px}#player h2{font-size:18px}#player .filmInfo{font-size:12px}}
+
+.brand .links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand .links a{margin:0;padding:0;border:0}
+.brand .links [data-film]{color:#075b79;display:flex;align-items:center;gap:7px}
+.brand .links [data-film]::before{content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.references{width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;border-top:1px solid #b8ccd4;margin-top:8px;padding:16px 0}
+.references a{font-weight:600;text-underline-offset:3px}
+.references .credit{margin-right:auto}
+@media(max-width:610px){.references .credit{width:100%}.brand{row-gap:10px}}
+</style></head>
+<body class="corners">
+<main>
+<div class="brand"><b>Remark 5.7(iv) &nbsp; / &nbsp; Differentiability</b><span class="links"><a href="index.html">All examples</a><a href="results.html">Results</a><a href="media/corners.mp4" data-film="corners" data-title="A corner near the origin" data-duration="18">Video · 18 s</a></span></div>
+<header><h1 id="title">A corner near the origin</h1><label><span id="startLabel"></span><select id="start"></select></label></header>
+<div class="deck">
+<div class="grid">
+<section class="dark" id="panel">
+<div class="identity"><div class="eyebrow" id="eyebrow"></div><select id="view" aria-label="Diagram view" hidden></select></div>
+<h2 id="law"></h2><div id="unit"></div>
+<svg id="instrument" viewBox="0 0 430 343" role="img">
+
+</svg>
+<div id="status"><span id="currentV"></span><span id="level"></span></div>
+<div class="values" id="values"><div><span id="label0"></span><b id="angle"></b></div><div><span id="label1"></span><b id="omega"></b></div><div><span id="label2"></span><b id="control"></b></div></div>
+</section>
+<section class="right">
+<nav id="tabs"></nav>
+<div class="row"><h2 id="title1"></h2><select id="scale" aria-label="Upper chart view" hidden></select><span id="caption1" hidden></span></div>
+<div id="formula" hidden></div>
+<svg class="chart" id="lyap" viewBox="0 0 610 158" role="img"></svg>
+<label id="probeBox" hidden><span>Slice position</span><input type="range" min="-80" max="80" value="-30" step="1" id="probe"><span id="probeLabel"></span></label>
+<div class="row"><h2 id="title2"></h2><select id="range" aria-label="Lower chart view" hidden></select><span id="caption2" hidden></span></div>
+<svg class="chart" id="input" viewBox="0 0 610 158" role="img"></svg>
+<div class="note"><span id="note"></span><button id="peak" hidden></button></div>
+</section>
+</div>
+<div class="controls">
+<button id="play">Play</button><button id="reset" aria-label="Return to the start">Reset</button>
+<output id="time"></output><input type="range" min="0" value="0" id="seek" aria-label="Model time">
+<select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+</div></div>
+<footer>
+<span id="help"></span><span id="source"></span>
+<details><summary id="summary">Model and numerical data</summary><div id="details"></div></details>
+<div class="references"><span class="credit">H. Leyva &nbsp; · &nbsp; J. F. Espinoza</span><a href="data/table1.csv" download>Pendulum and HPA data (CSV)</a><a href="https://github.com/Nonlinear-Control-Systems/bounded-clf-feedback">Code on GitHub</a></div>
+</footer></main>
+<dialog id="player" aria-labelledby="filmTitle">
+<div class="filmHeading"><h2 id="filmTitle"></h2><button type="button" id="dismiss">Close</button></div>
+<video id="video" preload="none" playsinline controls aria-labelledby="filmTitle"></video>
+<div class="filmInfo"><span id="filmInfo"></span><a id="saveFilm" download>Download MP4</a></div>
+</dialog>
+<script>
+(() => {
+  const player=document.getElementById("player");
+  const video=document.getElementById("video");
+  document.querySelectorAll("a[data-film]").forEach(link=>{
+    link.addEventListener("click",event=>{
+      if(!player.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      if(typeof pause==="function")pause();
+      const base="media/"+link.dataset.film;
+      document.getElementById("filmTitle").textContent=link.dataset.title;
+      document.getElementById("filmInfo").textContent=link.dataset.duration+" s   ·   1080p   ·   Silent";
+      document.getElementById("saveFilm").href=base+".mp4";
+      video.poster=base+".png";
+      video.src=base+".mp4";
+      player.showModal();
+      video.play().catch(()=>{ /* Native controls remain available if playback requires a second gesture. */ });
+    });
+  });
+  document.getElementById("dismiss").addEventListener("click",()=>player.close());
+  player.addEventListener("close",()=>{
+    video.pause();
+    video.removeAttribute("src");
+    video.removeAttribute("poster");
+    video.load();
+  });
+})();
+</script>
+
+<script>
+"use strict";
+const meta={};
+const encoded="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";
+const $ = id => document.getElementById(id);
+const set = (id, value) => { $(id).textContent = value; };
+const A = (() => {
+  const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+  const data = new DataView(bytes.buffer);
+  return Float64Array.from({length: bytes.length / 8}, (_, i) => data.getFloat64(8*i, true));
+})();
+const colors = ["#006bce", "#bb4c0c", "#007768", "#7845ac"];
+const accents = ["#61d7ff", "#ffbd77", "#68ebc4", "#d8b4ff"];
+const fills = ["#ebf6ff", "#fff5ed", "#e7f8f6", "#f5eefe"];
+const dash = ["", "9 5", "10 4 2 4", "3 4"];
+const fmt = (v, digits=3) => (Math.abs(v)<.5*10**-digits ? 0 : v).toFixed(digits).replace("-","−");
+const numeric = (v, digits=4) => {
+  if (v !== 0 && Math.abs(v) < .5*10**-digits)
+    return v.toExponential(1).replaceAll("-", "−");
+  return fmt(v,digits);
+};
+const inputNumber = v => v<1 && v>.99995 ? "1−"+(1-v).toExponential(1).replace("-","−") : numeric(v);
+const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const maxIndex = (meta.shape ? meta.shape[3] : A.length) - 1;
+const duration = meta.horizon || 16;
+const instant = i => i*duration/maxIndex;
+let start, law, index=0, running=false, origin, raf, update, buttons;
+const get = (l,d,i) => {
+  const [starts,laws,dim,count] = meta.shape;
+  return A[(((starts===1?0:start)*laws+l)*dim+d)*count+i];
+};
+const layerOrder = n => Array.from({length:n},(_,j)=>j).filter(j=>j!==law).concat(law);
+const param = (id, text) => {set(id,text); $(id).hidden=false;};
+function options(id, items, initial=0) {
+  const box=$(id);
+  box.replaceChildren();
+  items.forEach((item,i)=>box.add(Array.isArray(item) ? new Option(item[1],item[0]) : new Option(item,String(i))));
+  box.selectedIndex=initial;
+  box.hidden=false;
+}
+function status(left,right,ok=true) {
+  set("currentV",left);set("level",right);
+  $("level").style.color=ok?"#84f4d1":"#ffbd77";
+}
+function measurements(a,b,c) {
+  set("angle",a);set("omega",b);set("control",c);
+}
+function note(text, name, action) {
+  set("note",text);
+  $("peak").hidden=!action;
+  $("peak").onclick=action || null;
+  set("peak",name||"");
+}
+function diagram(title,unit,labels) {
+  set("law",title);set("unit",unit);
+  labels.forEach((label,j)=>set("label"+j,label));
+}
+function activate(j) {
+  law=j;
+  $("panel").style.setProperty("--accent",accents[law]);
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(j===i)));
+}
+function linePath(n,x,y,step=1) {
+  let d="";
+  for(let i=0;i<=n;i+=step)d+=(i?"L":"M")+x(i).toFixed(2)+" "+y(i).toFixed(2);
+  if(n%step)d+="L"+x(n).toFixed(2)+" "+y(n).toFixed(2);
+  return d;
+}
+function axisLabel(t) {return typeof t==="number" ? String(t).replace("-","−") : t[1];}
+function frame(id, title, xlim, ylim, xticks, yticks, symbol="t") {
+  const svg=$(id), left=58, right=584, top=11, bottom=124;
+  const X=x=>left+(right-left)*(x-xlim[0])/(xlim[1]-xlim[0]);
+  const Y=y=>bottom-(bottom-top)*(y-ylim[0])/(ylim[1]-ylim[0]);
+  set(id==="lyap"?"title1":"title2",title);
+  svg.setAttribute("aria-label",title+" as a function of "+symbol);
+  let s='<g font-size="15" fill="#455f75">';
+  for(const tick of yticks){
+    const y=Y(Array.isArray(tick)?tick[0]:tick);
+    s+=`<path d="M${left} ${y}H${right}" stroke="#d7e2e7"/><text x="46" y="${y+5}" text-anchor="end">${axisLabel(tick)}</text>`;
+  }
+  for(const tick of xticks){
+    const x=X(Array.isArray(tick)?tick[0]:tick);
+    s+=`<path d="M${x} ${top}V${bottom}" stroke="#d7e2e7"/><text x="${x}" y="147" text-anchor="middle">${axisLabel(tick)}</text>`;
+  }
+  s+=`<text x="607" y="143" text-anchor="end" font-style="italic">${symbol}</text></g>`;
+  svg.innerHTML=s;
+  function seek(fn) {
+    svg.onclick=e=>{
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      fn(xlim[0]+clamp((p.x-left)/(right-left))*(xlim[1]-xlim[0]));
+    };
+  }
+  return {svg,X,Y,seek,add:html=>svg.insertAdjacentHTML("beforeend",html)};
+}
+function chart(id, title, ylim, yticks, value, n, options={}) {
+  const last=options.last ?? maxIndex, end=instant(last);
+  const ticks=options.xticks || Array.from({length:5},(_,i)=>+(end*i/4).toFixed(3));
+  const f=frame(id,title,[0,end],ylim,ticks,yticks);
+  const X=i=>f.X(instant(i)), Y=(l,i)=>f.Y(value(l,i));
+  let s="";
+  for(const level of options.lines||[]){
+    const y=f.Y(level);
+    s+='<path d="M58 '+y+'H584" stroke="#97532b" stroke-width="1.5" stroke-dasharray="3 4"/>';
+  }
+  const order=layerOrder(n);
+  for(const l of order) {
+    const d=linePath(last,X,i=>Y(l,i),Math.max(1,Math.floor(last/1750)));
+    s+='<path d="'+d+'" fill="none" stroke="'+colors[l]+'" stroke-width="'+(law===l?3:2.1)+'" stroke-dasharray="'+dash[l]+'" opacity="'+(law===l?1:.78)+'"/>';
+  }
+  s+='<g id="'+id+'cursor"><path d="M0 10V125" stroke="#496477" stroke-dasharray="3 2"/>';
+  for(const l of order)s+='<circle id="'+id+l+'" r="'+(law===l?5.7:4.5)+'" fill="'+colors[l]+'" stroke="white" stroke-width="1.5"/>';
+  f.add(s+"</g>");
+  f.seek(t=>jump(Math.round(t/duration*maxIndex)));
+  return i=>{
+    const j=Math.min(i,last);
+    $(id+"cursor").setAttribute("transform","translate("+X(j)+" 0)");
+    for(let l=0;l<n;l++)$(id+l).setAttribute("cy",Y(l,j));
+  };
+}
+function draw() {
+  $("seek").value=index;
+  const label=scene.readTime?scene.readTime(index):"t = "+fmt(instant(index),3);
+  set("time",label);
+  $("seek").setAttribute("aria-valuetext",label);
+  update(index);
+}
+function rebuild() {
+  activate(law);
+  update=scene.create();
+  draw();
+}
+function change(i) {
+  index=clamp(i,0,maxIndex);
+  if(scene.autoView && scene.autoView(index))rebuild();
+  else draw();
+}
+function pause() {
+  running=false;cancelAnimationFrame(raf);set("play","Play");
+}
+function jump(i){pause();change(i);}
+function sync(){origin=performance.now()-instant(index)*1000/Number($("speed").value);}
+function tick(now) {
+  if(!running)return;
+  const j=clamp(Math.round((now-origin)*Number($("speed").value)*maxIndex/(duration*1000)),0,maxIndex);
+  if(index!==j)change(j);
+  if(j===maxIndex)pause();
+  else raf=requestAnimationFrame(tick);
+}
+function reset() {
+  pause();index=0;
+  if(scene.reset)scene.reset();
+  rebuild();
+}
+function initialize(s) {
+  start=s.start||0;law=s.law||0;
+  options("start",s.starts,start);
+  set("startLabel",s.startLabel);
+  $("start").setAttribute("aria-label",s.startLabel);
+  set("eyebrow",s.eyebrow);set("source",s.source);
+  $("instrument").setAttribute("aria-label",s.alt);
+  $("tabs").setAttribute("aria-label",s.tabsLabel||"Select a feedback law");
+  $("tabs").classList.toggle("four",s.tabs.length===4);
+  buttons=s.tabs.map((label,j)=>{
+    const b=document.createElement("button");
+    b.style.setProperty("--ink",colors[j]);b.style.setProperty("--fill",fills[j]);
+    b.innerHTML='<svg viewBox="0 0 25 10" aria-hidden="true"><path d="M0 5H25" stroke-dasharray="'+dash[j]+'"/></svg>'+label;
+    b.onclick=()=>{law=j;if(s.onTab)s.onTab(j);rebuild();};
+    $("tabs").appendChild(b);
+    return b;
+  });
+  set("help",s.help||"Select a curve to follow it. Click a graph or drag the time slider to inspect a sample.");
+  $("details").innerHTML=s.details.map(p=>"<p>"+p+"</p>").join("");
+  if(meta.horizon){
+    const p=document.createElement("p");
+    p.textContent="DOP853 integration with relative tolerance 10⁻¹¹, absolute tolerance 10⁻¹³ and maximum step 0.02. The controls step through "+(maxIndex+1).toLocaleString("en-US")+" samples at intervals of "+Number(instant(1).toPrecision(5))+" in model time.";
+    $("details").appendChild(p);
+  }
+  $("seek").max=maxIndex;
+  $("seek").oninput=()=>jump(+$("seek").value);
+  $("start").onchange=()=>{
+    start=+$("start").value;
+    if(s.keepPosition)rebuild();else reset();
+  };
+  for(const id of ["scale","range","view"])$(id).onchange=()=>{
+    if(s.onMode)s.onMode(id);rebuild();
+  };
+  $("play").onclick=()=>{
+    if(running)return pause();
+    if(index===maxIndex)reset();
+    running=true;set("play","Pause");sync();raf=requestAnimationFrame(tick);
+  };
+  $("reset").onclick=reset;
+  $("speed").onchange=sync;
+  if(s.setup)s.setup();
+  rebuild();
+}
+
+// t parametrizes the upper parabola. z moves independently along the vertical slice.
+const tValue=i=>(start===0?1:-1)*A[i];
+const lowerSlope=t=>4*t*Math.exp(-t*t);
+function scaled(t,z) {
+  const cube=Math.abs(t)**3;
+  const h=cube*Math.max(0,-2*z-z*z);
+  return Math.exp(-t*t)*Math.expm1((1+1/(1-h))*Math.log1p(-h))/cube;
+}
+function cornerPortrait(){
+  const svg=$("instrument"), X=x=>226+344*x, Y=y=>192-344*y;
+  const text=(x,y,t,c="#bfd9e6",anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+c+'" font-size="14">'+t+'</text>';
+  const line=d=>'<path d="'+d+'" stroke="#b6d4e8" opacity=".2"/>';
+  let html=text(40,26,"a = x⁴ − y²","#e7f5fc","start")+text(410,26,"y = ±x²","#61d7ff","end");
+  for(const x of [-.5,-.25,0,.25,.5]){
+    html+=line("M"+X(x)+" 48V297")+text(X(x),318,axisLabel(x));
+  }
+  for(const y of [-.30,-.15,0,.15,.30,.40]){
+    html+=line("M40 "+Y(y)+"H412")+text(34,Y(y)+4,axisLabel(y),"#bfd9e6","end");
+  }
+  const x=i=>.54*(i/160-1);
+  const upper=linePath(320,i=>X(x(i)),i=>Y(x(i)**2));
+  const lower=linePath(320,i=>X(-x(i)),i=>Y(-(x(i)**2)));
+  const other=start===0?-1:1;
+  html+='<path d="'+upper+lower.replace("M","L")+'Z" fill="#61d7ff" opacity=".13"/>'+
+    '<path d="'+upper+lower+'" stroke="#61d7ff" stroke-width="2.6" fill="none"/>'+
+    text(X(.32*other),Y(.28),"a < 0")+text(X(.405*other),Y(-.02),"a > 0","#ebfbff")+
+    text(421,316,"x")+text(29,43,"y")+
+    '<circle cx="'+X(0)+'" cy="'+Y(0)+'" r="4.4" fill="white"/>'+
+    '<path id="sliceLine" stroke="#ffda86" stroke-dasharray="4 4" opacity=".9"/>'+
+    '<path id="probeLine" stroke="var(--accent)" stroke-width="3"/>'+
+    '<g id="cornerPoint"><circle r="14" fill="#ffda86" opacity=".22"/><circle r="6.6" fill="#ffda86" stroke="#081d30" stroke-width="1.8"/></g>'+
+    '<circle id="probePoint" r="4.3" fill="var(--accent)" stroke="#081d30" stroke-width="1.4"/>';
+  svg.innerHTML=html;
+  return (t,z)=>{
+    const px=X(t), py=Y(t*t), qy=Y(t*t*(1+z));
+    $("sliceLine").setAttribute("d","M"+px+" 43V298 M226 "+py+"H"+px);
+    $("probeLine").setAttribute("d","M"+px+" "+py+"V"+qy);
+    $("cornerPoint").setAttribute("transform","translate("+px+" "+py+")");
+    $("probePoint").setAttribute("cx",px);$("probePoint").setAttribute("cy",qy);
+    $("probePoint").setAttribute("opacity",Math.abs(qy-py)>8?1:0);
+  };
+}
+function selectProbe(value) {
+  $("probe").value=Math.round(value*100);
+  const side=+$("probe").value>0?1:0;
+  activate(side);
+  if(+$("probe").value===0)buttons.forEach(b=>b.setAttribute("aria-pressed","false"));
+  draw();
+}
+function sliceChart(){
+  const f=frame("lyap","Scaled change in u",[-.8,.8],[-2.1,.25],[-.8,-.4,0,.4,.8],[-2,-1.5,-1,-.5,0],"z");
+  f.add('<path id="belowCurve" fill="none" stroke="'+colors[0]+'" stroke-width="3"/>'+
+    '<path d="M'+f.X(0)+' '+f.Y(0)+'H'+f.X(.8)+'" fill="none" stroke="'+colors[1]+'" stroke-dasharray="9 5" stroke-width="3"/>'+
+    '<path id="tangent" stroke="#2a4e68" stroke-dasharray="3 4" stroke-width="1.6"/>'+
+    '<circle cx="'+f.X(0)+'" cy="'+f.Y(0)+'" r="4.5" fill="#172e40"/>'+
+    '<path id="zLine" stroke="#496477" stroke-dasharray="3 3"/><circle r="5.4" id="zMarker" stroke="white" stroke-width="1.5"/>');
+  f.seek(z=>selectProbe(clamp(z,-.8,.8)));
+  let lastT;
+  return (t,z)=>{
+    if(lastT!==t){
+      const arg=j=>-.8+j/200;
+      $("belowCurve").setAttribute("d",linePath(160,j=>f.X(arg(j)),j=>f.Y(scaled(t,arg(j)))));
+      $("tangent").setAttribute("d",$("scale").selectedIndex===0?
+        "M"+f.X(-.39)+" "+f.Y(-.39*4*Math.exp(-t*t))+"L"+f.X(0)+" "+f.Y(0):"");
+      lastT=t;
+    }
+    const v=scaled(t,z);
+    $("zLine").setAttribute("d","M"+f.X(z)+" 11V124");
+    $("zMarker").setAttribute("transform","translate("+f.X(z)+" "+f.Y(v)+")");
+    $("zMarker").setAttribute("fill",z===0?"#142f44":colors[law]);
+    set("probeLabel","z = "+fmt(z,2));
+    set("formula","[u(t, t² + t²z) − u(t, t²)] / t³ = "+fmt(v,5));
+  };
+}
+function slopeChart(){
+  const f=frame("input","One-sided slopes in y",[-.5,.5],[-1.72,1.72],[-.5,-.25,0,.25,.5],[-1.5,-.75,0,.75,1.5],"t");
+  const t=i=>(i-200)/400;
+  f.add('<path d="'+linePath(400,i=>f.X(t(i)),i=>f.Y(lowerSlope(t(i))))+'" fill="none" stroke="'+colors[0]+'" stroke-width="3"/>'+
+    '<path d="M58 '+f.Y(0)+'H584" stroke="'+colors[1]+'" stroke-width="2.8" stroke-dasharray="9 5"/>'+
+    '<g id="slopeCursor"><path d="M0 11V124" stroke="#496477" stroke-dasharray="3 2"/>'+
+    '<circle id="leftSlope" r="5" fill="'+colors[0]+'" stroke="white"/><circle cy="'+f.Y(0)+'" r="4.5" fill="'+colors[1]+'" stroke="white"/></g>');
+  f.seek(t=>{
+    const mag=clamp(Math.abs(t),A[maxIndex],A[0]);
+    const i=Math.round(maxIndex*Math.log(mag/A[0])/Math.log(A[maxIndex]/A[0]));
+    pause();start=t<0?1:0;$("start").selectedIndex=start;index=clamp(i,0,maxIndex);rebuild();
+  });
+  return t=>{
+    $("slopeCursor").setAttribute("transform","translate("+f.X(t)+" 0)");
+    $("leftSlope").setAttribute("cy",f.Y(lowerSlope(t)));
+  };
+}
+const scene={
+  starts:["Positive t","Negative t"],startLabel:"Curve parameter",keepPosition:true,
+  tabs:["Below y = t²","Above y = t²"],tabsLabel:"Inspect either side of the upper parabola",
+  eyebrow:"Zero set of the drift derivative",source:"Remark 5.7(iv)  ·  k = 1  ·  m = 2",
+  alt:"The curves y = x² and y = −x². A moving vertical line intersects the upper parabola at (t, t²).",
+  help:"Play moves along the parabola. Click the upper chart to set z and the lower chart to set t.",
+  details:[
+    "On the open unit disc the system is ẋ = x³ + u, ẏ = −y, with −1 ≤ u ≤ 1 and V = (x² + y²)/2. The Lie derivatives of V along the drift and input vector fields are a = x⁴ − y² and b = x, respectively. The gold marker follows the point (t, t²). Here t is a curve parameter. No differential equation is integrated.",
+    "The vertical slice fixes x = t and sets y = t²(1 + z). The upper plot divides the change in feedback by t³ to keep the corner visible. Its limiting slopes with respect to z are 4 exp(−t²) and 0. The dotted line is the tangent from below.",
+    "The lower graph uses the original coordinates. At (t, t²) the limiting slopes in y are 4t exp(−t²) from below and 0 from above. The feedback has zero derivative at the origin, yet every neighbourhood of the origin contains points where differentiability fails.",
+    "The slider uses 1,001 logarithmically spaced magnitudes from 0.46 down to 0.02. Choose either sign of t. Clicking the lower graph selects the nearest available parameter on that side. The rescaled slice is undefined at t = 0."
+  ],
+  setup(){
+    options("scale",["With tangent","Curve only"]);
+    param("caption2","Original scale");
+    set("summary","Equations and scaling");
+    $("reset").setAttribute("aria-label","Return to the initial slice");
+    $("seek").setAttribute("aria-label","Position on the parabola");
+    $("formula").hidden=false;$("probeBox").hidden=false;
+    $("probe").oninput=()=>selectProbe(+$("probe").value/100);
+  },
+  onTab(j){$("probe").value=(j===0?-1:1)*(Math.abs(+$("probe").value)||30);},
+  reset(){law=0;$("probe").value=-30;},
+  readTime(i){return "t = "+fmt(tValue(i),4);},
+  create(){
+    diagram("A vertical slice","x = t   ·   y = t²(1 + z)   ·   k = 1   ·   m = 2",["Height · t²","Slope below","Slope above"]);
+    const portrait=cornerPortrait(),upper=sliceChart(),lower=slopeChart();
+    note("The slopes differ for every displayed t. Both approach zero as the marked point approaches the origin.",
+      "Near zero",()=>jump(maxIndex));
+    if(+$("probe").value===0)buttons.forEach(b=>b.setAttribute("aria-pressed","false"));
+    return i=>{
+      const t=tValue(i), z=+$("probe").value/100;
+      portrait(t,z);upper(t,z);lower(t);
+      status("t = "+fmt(t,4),"u(t, t²) = "+fmt(Math.sign(t)*Math.expm1(-t*t),5));
+      measurements(fmt(t*t,5),fmt(lowerSlope(t),5),"0");
+    };
+  }
+};
+
+initialize(scene);
+</script>
+</body>
+</html>
